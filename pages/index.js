@@ -7,6 +7,36 @@ import styles from '../styles/Studio.module.css';
 // 예: 록체인 유튜브 설명란의 skrrrrlabs.com/#platforms → /market (리서치 간판 + 거래소 배너, 코인 시청자용 입구)
 const MOVED = { platforms: '/market', process: '/market#process', status: '/market#status', markets: '/market#markets', validation: '/market#validation', about: '/market#about', collaboration: '/market#collaboration', coverage: '/market#coverage', principles: '/market#principles' };
 
+// 첫 화면 뒤 10초 반복 영상(2026-12-01). 서버 렌더에서는 정지 그림(CSS 배경)만 내고,
+// 브라우저에서 '움직임 줄이기'가 꺼져 있을 때만 영상을 붙인다(그 설정이면 영상은 받지도 않는다).
+// 세로로 긴 화면(폰)은 세로판을 쓴다.
+const HERO_PORTRAIT = '(max-aspect-ratio: 1/1)';
+function HeroLoop() {
+  const [kind, setKind] = useState(null); // null = 정지 그림만, 'pc' | 'mobile'
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const portrait = window.matchMedia(HERO_PORTRAIT);
+    const pick = () => setKind(reduce.matches ? null : portrait.matches ? 'mobile' : 'pc');
+    pick();
+    const listen = (m) => (m.addEventListener ? m.addEventListener('change', pick) : m.addListener(pick));
+    const unlisten = (m) => (m.removeEventListener ? m.removeEventListener('change', pick) : m.removeListener(pick));
+    listen(reduce); listen(portrait);
+    return () => { unlisten(reduce); unlisten(portrait); };
+  }, []);
+  return (
+    <div className={styles.heroMedia} aria-hidden="true">
+      {kind && (
+        <video key={kind} className={styles.heroVideo} autoPlay muted loop playsInline preload="auto" poster={`/hero/hero-loop-${kind}-poster.jpg`}>
+          <source src={`/hero/hero-loop-${kind}.webm`} type="video/webm" />
+          <source src={`/hero/hero-loop-${kind}.mp4`} type="video/mp4" />
+        </video>
+      )}
+      <span className={styles.heroShade} />
+    </div>
+  );
+}
+
 export default function Studio() {
   const [lang, setLang] = useState('ko');
   const [open, setOpen] = useState(false);
@@ -66,6 +96,7 @@ export default function Studio() {
 
       <main>
         <section className={styles.hero} id="top" aria-labelledby="hero-title">
+          <HeroLoop />
           <p className={styles.cardMark} aria-hidden="true">SkrrrrLabs</p>
           <p className={styles.cardLabel}>{t.eyebrow}</p>
           <h1 id="hero-title" className={styles.cardLine}>{t.title[0]} {t.title[1]}</h1>
