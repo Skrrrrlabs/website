@@ -177,7 +177,7 @@ export default function Studio() {
       <footer className={styles.footer}>
         <div><a className={styles.wordmark} href="#top">SkrrrrLabs</a><p>{t.footerDescriptor}</p></div>
         <div className={styles.footerLinks}>
-          <a href="/market">Market Research</a><a href="/research">Archive</a><a href="/platforms">Partner Platforms (EN)</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+          <a href="/lab">작업 기록</a><a href="/market">Market Research</a><a href="/research">Archive</a><a href="/platforms">Partner Platforms (EN)</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
         </div>
         <span className={styles.copy}>© {new Date().getFullYear()} SkrrrrLabs</span>
       </footer>
