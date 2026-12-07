@@ -2,6 +2,7 @@ import Head from 'next/head';
 import { useEffect, useState } from 'react';
 import { studio, studioLinks } from '../content/studioContent';
 import styles from '../styles/Studio.module.css';
+import { studioFontVars } from '../lib/studioFonts';
 
 // 옛 첫 화면(시장 리서치)의 # 주소로 들어온 사람을 새 자리로 보낸다.
 // 예: 록체인 유튜브 설명란의 skrrrrlabs.com/#platforms → /market (리서치 간판 + 거래소 배너, 코인 시청자용 입구)
@@ -60,7 +61,7 @@ export default function Studio() {
   };
 
   return (
-    <div className={styles.site} lang={lang}>
+    <div className={`${styles.site} ${studioFontVars}`} lang={lang}>
       <Head>
         <title>{t.metaTitle}</title>
         <meta name="description" content={t.metaDescription} />
@@ -154,7 +155,10 @@ export default function Studio() {
               <p className={styles.label}>{t.labLabel}</p>
               <h2>{t.labTitle}</h2>
               <p>{t.labIntro}</p>
-              <a className={styles.arrowLink} href={studioLinks.youtube} target="_blank" rel="noopener noreferrer">{t.labCta}<span aria-hidden="true">↗</span></a>
+              <div className={styles.splitLinks}>
+                <a className={styles.arrowLink} href="/lab">{t.labLogCta}<span aria-hidden="true">→</span></a>
+                <a className={styles.arrowLink} href={studioLinks.youtube} target="_blank" rel="noopener noreferrer">{t.labCta}<span aria-hidden="true">↗</span></a>
+              </div>
             </div>
             <div className={styles.splitCard}>
               <p className={styles.label}>{t.researchLabel}</p>
@@ -177,7 +181,7 @@ export default function Studio() {
       <footer className={styles.footer}>
         <div><a className={styles.wordmark} href="#top">SkrrrrLabs</a><p>{t.footerDescriptor}</p></div>
         <div className={styles.footerLinks}>
-          <a href="/lab">작업 기록</a><a href="/market">Market Research</a><a href="/research">Archive</a><a href="/platforms">Partner Platforms (EN)</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+          <a href="/lab">{t.labLogLabel}</a><a href="/market">Market Research</a><a href="/research">Archive</a><a href="/platforms">Partner Platforms (EN)</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
         </div>
         <span className={styles.copy}>© {new Date().getFullYear()} SkrrrrLabs</span>
       </footer>

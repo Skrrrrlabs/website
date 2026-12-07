@@ -2,6 +2,7 @@ import Head from 'next/head';
 import log from '../content/labLog.json';
 import styles from '../styles/Studio.module.css';
 import lab from '../styles/Lab.module.css';
+import { studioFontVars } from '../lib/studioFonts';
 
 // 작업 기록(2026-12-04): 스레드에 올린 '해 본 것' 카드를 날짜별로 쌓는 곳.
 // 기록은 content/labLog.json, 그림은 public/sns/<날짜>/ — content_factory 의 pipeline/site_sns.py 가 채운다.
@@ -16,7 +17,7 @@ const split = (text) => {
 export default function Lab() {
   const rows = [...log].sort((a, b) => (a.id < b.id ? 1 : -1));
   return (
-    <div className={styles.site} lang="ko">
+    <div className={`${styles.site} ${studioFontVars}`} lang="ko">
       <Head>
         <title>작업 기록 — SkrrrrLabs</title>
         <meta name="description" content="AI로 직접 해 본 것, 된 것과 안 된 것을 날짜별로 남기는 스껄랩스 작업 기록." />
